@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sparkle Pro - Trusted Cleaning Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-md">
+          <i class="fa-solid fa-sparkles text-lg"></i>
+        </div>
+        <div>
+          <span id="brand-name-header" class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 block leading-none">Sparkle Pro</span>
+          <span data-i18n="brandSubtitle" class="text-[11px] sm:text-xs text-teal-600 font-semibold">Professional Cleaning</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#about-us" data-i18n="navAbout" class="hover:text-teal-600 transition">About Us</a>
+        <a href="#services" data-i18n="navServices" class="hover:text-teal-600 transition">Cleaning Types</a>
+        <a href="#our-work" data-i18n="navWork" class="hover:text-teal-600 transition">Our Work</a>
+        <a href="#book-now" data-i18n="navBook" class="hover:text-teal-600 transition">Book a Service</a>
+      </nav>
+
+      <!-- Right Controls: Language Switcher (Top Corner) + QR + Admin -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Language Selector (English UK / Español Latinoamérica) -->
+        <div class="relative flex items-center bg-teal-50 border border-teal-200 rounded-lg px-2 py-1.5 shadow-sm">
+          <i class="fa-solid fa-globe text-teal-600 text-xs mr-1.5"></i>
+          <select id="language-selector" onchange="changeLanguage(this.value)" aria-label="Select Language" class="bg-transparent text-xs font-bold text-slate-800 outline-none cursor-pointer pr-1">
+            <option value="en">🇬🇧 English (UK)</option>
+            <option value="es">🌎 Español (Latinoamérica)</option>
+          </select>
+        </div>
+
+        <button onclick="openQrModal()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-2 rounded-lg transition flex items-center gap-1.5" title="QR Code for Flyers">
+          <i class="fa-solid fa-qrcode text-teal-600"></i>
+          <span data-i18n="btnQr" class="hidden sm:inline">Flyer QR</span>
+        </button>
+
+        <button onclick="openAdminModal()" class="text-xs bg-slate-800 hover:bg-slate-900 text-white font-semibold px-2.5 py-2 rounded-lg transition flex items-center gap-1.5" title="Settings">
+          <i class="fa-solid fa-gear"></i>
+          <span data-i18n="btnAdmin" class="hidden md:inline">Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner: Trusted Company + 50% OFF First Service -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-teal-700 via-teal-600 to-emerald-600 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-12 md:py-20 grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-full shadow-md uppercase tracking-wide">
+          <i class="fa-solid fa-tag"></i>
+          <span data-i18n="heroBadge">Special Welcome Offer!</span>
+        </div>
+
+        <h1 data-i18n="heroTitle" class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+          We are a trusted cleaning company that cares for your home like our own.
+        </h1>
+
+        <div class="bg-white/15 border border-white/25 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+          <p class="text-lg sm:text-xl font-bold text-amber-300 flex items-center gap-2">
+            <i class="fa-solid fa-star"></i>
+            <span data-i18n="heroPromoTitle">Get your FIRST service at HALF PRICE (50% OFF)!</span>
+          </p>
+          <p data-i18n="heroPromoDesc" class="text-sm sm:text-base text-teal-50 mt-1.5 leading-relaxed">
+            We want you to experience the quality, punctuality, and care of our cleaners first-hand. Enjoy <strong>50% off</strong> your very first booking (valid exclusively for your first clean).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#book-now" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span data-i18n="heroCtaBook">Book My First Clean (50% OFF)</span>
+          </a>
+          <a href="#our-work" class="bg-white/15 hover:bg-white/25 text-white font-semibold px-5 py-3.5 rounded-xl border border-white/30 transition flex items-center gap-2">
+            <i class="fa-solid fa-play-circle"></i>
+            <span data-i18n="heroCtaWork">Take a Look at Our Work</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Trust Guarantee Card -->
+      <div class="md:col-span-5">
+        <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-2xl space-y-4">
+          <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+            <div class="w-12 h-12 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+              <h3 data-i18n="trustCardTitle" class="font-bold text-lg text-slate-900">Trust & Quality Guarantee</h3>
+              <p data-i18n="trustCardSub" class="text-xs text-slate-500">Vetted, trained & reliable cleaners</p>
+            </div>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-600">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-teal-600 mt-0.5"></i>
+              <span data-i18n="trustPoint1"><strong>50% discount</strong> on your first visit so you can see how our team works.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-teal-600 mt-0.5"></i>
+              <span data-i18n="trustPoint2"><strong>2-hour minimum booking</strong> to guarantee thorough, spotless results every time.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-teal-600 mt-0.5"></i>
+              <span data-i18n="trustPoint3"><strong>Tailored cleaning</strong> for houses, flats, and commercial offices.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: About Us -->
+  <section id="about-us" class="py-14 md:py-20 max-w-6xl mx-auto px-4">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="space-y-4">
+        <span data-i18n="aboutTag" class="text-teal-600 font-bold text-sm uppercase tracking-wider">About Us</span>
+        <h2 data-i18n="aboutTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Reliability, honesty, and spotless results in every home
+        </h2>
+        <p data-i18n="aboutP1" class="text-slate-600 leading-relaxed">
+          We are a dedicated residential and commercial cleaning company. We know that inviting cleaners into your home requires complete trust, which is why our staff are carefully vetted, punctual, and passionate about leaving every room gleaming.
+        </p>
+        <p data-i18n="aboutP2" class="text-slate-600 leading-relaxed">
+          To let you test the quality of our workers risk-free, we offer <strong>your first service at half price</strong>. Our goal is to become your trusted long-term cleaning team.
+        </p>
+        <div class="grid grid-cols-3 gap-4 pt-3">
+          <div class="bg-white p-4 rounded-xl border border-slate-200 text-center shadow-sm">
+            <span class="block text-2xl font-extrabold text-teal-600">100%</span>
+            <span data-i18n="stat1" class="text-xs text-slate-500 font-medium">Trusted Staff</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 text-center shadow-sm">
+            <span class="block text-2xl font-extrabold text-teal-600">50%</span>
+            <span data-i18n="stat2" class="text-xs text-slate-500 font-medium">1st Clean Off</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 text-center shadow-sm">
+            <span class="block text-2xl font-extrabold text-teal-600">2h+</span>
+            <span data-i18n="stat3" class="text-xs text-slate-500 font-medium">Minimum Booking</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-teal-50 border border-teal-100 p-6 rounded-2xl space-y-2">
+          <i class="fa-solid fa-user-shield text-2xl text-teal-600"></i>
+          <h3 data-i18n="pillar1Title" class="font-bold text-slate-900">Trusted Cleaners</h3>
+          <p data-i18n="pillar1Desc" class="text-xs text-slate-600 leading-relaxed">Respectful, background-checked professionals who treat your home with care.</p>
+        </div>
+        <div class="bg-amber-50 border border-amber-100 p-6 rounded-2xl space-y-2">
+          <i class="fa-solid fa-spray-can-sparkles text-2xl text-amber-600"></i>
+          <h3 data-i18n="pillar2Title" class="font-bold text-slate-900">Spotless Finishes</h3>
+          <p data-i18n="pillar2Desc" class="text-xs text-slate-600 leading-relaxed">Attention to detail across kitchens, bathrooms, bedrooms, and living areas.</p>
+        </div>
+        <div class="bg-sky-50 border border-sky-100 p-6 rounded-2xl space-y-2">
+          <i class="fa-solid fa-clock text-2xl text-sky-600"></i>
+          <h3 data-i18n="pillar3Title" class="font-bold text-slate-900">Always Punctual</h3>
+          <p data-i18n="pillar3Desc" class="text-xs text-slate-600 leading-relaxed">We arrive on schedule and make every minute count.</p>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-100 p-6 rounded-2xl space-y-2">
+          <i class="fa-solid fa-hand-holding-heart text-2xl text-emerald-600"></i>
+          <h3 data-i18n="pillar4Title" class="font-bold text-slate-900">Risk-Free Trial</h3>
+          <p data-i18n="pillar4Desc" class="text-xs text-slate-600 leading-relaxed">Enjoy 50% off your first booking to see our standards for yourself.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Types of Cleaning -->
+  <section id="services" class="py-14 bg-white border-y border-slate-200">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span data-i18n="servicesTag" class="text-teal-600 font-bold text-sm uppercase tracking-wider">Our Services</span>
+        <h2 data-i18n="servicesTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Types of Cleaning We Offer</h2>
+        <p data-i18n="servicesSubtitle" class="text-slate-600 text-sm sm:text-base mt-2">
+          Select the cleaning service you need. All bookings require a <strong>minimum of 2 hours</strong> and qualify for <strong>50% off your first visit</strong>.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Service 1 -->
+        <div class="border border-slate-200 rounded-2xl p-6 hover:border-teal-500 hover:shadow-lg transition flex flex-col justify-between bg-slate-50/50">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-house"></i>
+            </div>
+            <h3 data-i18n="srv1Title" class="font-bold text-lg text-slate-900">Standard / Regular Clean</h3>
+            <p data-i18n="srv1Desc" class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Routine home upkeep: dusting, vacuuming, mopping, sanitising bathrooms, kitchen surfaces, and bedrooms.
+            </p>
+          </div>
+          <button onclick="selectServiceAndScroll('standard')" data-i18n="btnSelectService" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-white border border-teal-600 text-teal-700 font-semibold text-sm hover:bg-teal-600 hover:text-white transition">
+            Choose This Service
+          </button>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="border border-slate-200 rounded-2xl p-6 hover:border-teal-500 hover:shadow-lg transition flex flex-col justify-between bg-slate-50/50">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h3 data-i18n="srv2Title" class="font-bold text-lg text-slate-900">Deep Cleaning</h3>
+            <p data-i18n="srv2Desc" class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Intensive top-to-bottom clean: skirting boards, cupboards, tiles, stubborn kitchen grease, and hard-to-reach corners.
+            </p>
+          </div>
+          <button onclick="selectServiceAndScroll('deep')" data-i18n="btnSelectService" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-white border border-teal-600 text-teal-700 font-semibold text-sm hover:bg-teal-600 hover:text-white transition">
+            Choose This Service
+          </button>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="border border-slate-200 rounded-2xl p-6 hover:border-teal-500 hover:shadow-lg transition flex flex-col justify-between bg-slate-50/50">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-box-open"></i>
+            </div>
+            <h3 data-i18n="srv3Title" class="font-bold text-lg text-slate-900">End of Tenancy / Move Clean</h3>
+            <p data-i18n="srv3Desc" class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Ideal when moving in or out of a house or flat. We leave the entire property spotless and ready for inspection.
+            </p>
+          </div>
+          <button onclick="selectServiceAndScroll('move')" data-i18n="btnSelectService" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-white border border-teal-600 text-teal-700 font-semibold text-sm hover:bg-teal-600 hover:text-white transition">
+            Choose This Service
+          </button>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="border border-slate-200 rounded-2xl p-6 hover:border-teal-500 hover:shadow-lg transition flex flex-col justify-between bg-slate-50/50">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-building"></i>
+            </div>
+            <h3 data-i18n="srv4Title" class="font-bold text-lg text-slate-900">Offices & Commercial</h3>
+            <p data-i18n="srv4Desc" class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Clean, hygienic workspaces for your team and clients with flexible scheduling options.
+            </p>
+          </div>
+          <button onclick="selectServiceAndScroll('office')" data-i18n="btnSelectService" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-white border border-teal-600 text-teal-700 font-semibold text-sm hover:bg-teal-600 hover:text-white transition">
+            Choose This Service
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Video Showcase of Completed Work -->
+  <section id="our-work" class="py-14 md:py-20 max-w-6xl mx-auto px-4">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <span data-i18n="workTag" class="text-teal-600 font-bold text-sm uppercase tracking-wider">Real Results</span>
+        <h2 data-i18n="workTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+          Want to take a look at our work?
+        </h2>
+        <p data-i18n="workSubtitle" class="text-slate-600 text-sm sm:text-base mt-1">
+          Watch videos of homes and properties we have already cleaned.
+        </p>
+      </div>
+      <button onclick="openAdminModal()" class="self-start sm:self-auto bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+        <i class="fa-solid fa-video"></i>
+        <span data-i18n="btnUploadVideo">+ Upload Work Video</span>
+      </button>
+    </div>
+
+    <div id="video-gallery" class="grid md:grid-cols-3 gap-6">
+      <!-- Videos injected dynamically -->
+    </div>
+  </section>
+
+  <!-- Section 4: Request & Book a Service -->
+  <section id="book-now" class="py-14 md:py-20 bg-slate-900 text-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <span data-i18n="bookBadge" class="inline-block bg-amber-400 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+          First Service 50% OFF
+        </span>
+        <h2 data-i18n="bookTitle" class="text-2xl sm:text-4xl font-extrabold">Request & Book Your Clean</h2>
+        <p data-i18n="bookSubtitle" class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto">
+          Fill in your details, select the type of cleaning, and choose how many hours you need (minimum 2 hours). Your booking request is sent straight to our email.
+        </p>
+      </div>
+
+      <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="bg-white text-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
+        <!-- Promo Reminder Box -->
+        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 flex items-start gap-3">
+          <i class="fa-solid fa-gift text-amber-600 text-xl mt-0.5"></i>
+          <div class="text-sm">
+            <p data-i18n="formPromoTitle" class="font-bold text-slate-900">First Service Half-Price Offer (50% OFF)</p>
+            <p data-i18n="formPromoDesc" class="text-slate-600">If this is your first clean with us, keep the box below ticked to receive <strong>50% off</strong> so you can experience our cleaners' quality.</p>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label data-i18n="lblName" class="block text-sm font-bold text-slate-700 mb-1.5">Full Name *</label>
+            <input type="text" id="client-name" required placeholder="e.g. Sarah Jenkins" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+          </div>
+
+          <div>
+            <label data-i18n="lblPhone" class="block text-sm font-bold text-slate-700 mb-1.5">Phone / WhatsApp *</label>
+            <input type="tel" id="client-phone" required placeholder="e.g. +44 7700 900077" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+          </div>
+
+          <div>
+            <label data-i18n="lblEmail" class="block text-sm font-bold text-slate-700 mb-1.5">Your Email Address *</label>
+            <input type="email" id="client-email" required placeholder="you@example.co.uk" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+          </div>
+
+          <div>
+            <label data-i18n="lblAddress" class="block text-sm font-bold text-slate-700 mb-1.5">Property Address & Postcode *</label>
+            <input type="text" id="client-address" required placeholder="Street, Flat/House No., Postcode" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-5">
+          <div>
+            <label data-i18n="lblServiceType" class="block text-sm font-bold text-slate-700 mb-1.5">Type of Cleaning *</label>
+            <select id="service-type" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+              <option value="standard" data-i18n="optSrvStandard">Standard / Regular Clean</option>
+              <option value="deep" data-i18n="optSrvDeep">Deep Cleaning</option>
+              <option value="move" data-i18n="optSrvMove">End of Tenancy / Move Clean</option>
+              <option value="office" data-i18n="optSrvOffice">Offices & Commercial</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">
+              <span data-i18n="lblHours">Hours Needed *</span>
+              <span data-i18n="lblMin2h" class="text-xs font-semibold text-teal-600">(Min. 2h)</span>
+            </label>
+            <!-- Strict minimum of 2 hours upwards -->
+            <select id="service-hours" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none font-semibold text-slate-900">
+              <option value="2" data-i18n="optH2">2 hours (Minimum required)</option>
+              <option value="3" data-i18n="optH3">3 hours</option>
+              <option value="4" data-i18n="optH4">4 hours</option>
+              <option value="5" data-i18n="optH5">5 hours</option>
+              <option value="6" data-i18n="optH6">6 hours</option>
+              <option value="7" data-i18n="optH7">7 hours</option>
+              <option value="8" data-i18n="optH8">8 hours (Full day)</option>
+            </select>
+            <p data-i18n="hintMin2h" class="text-[11px] text-slate-500 mt-1">Minimum booking duration is 2 hours.</p>
+          </div>
+
+          <div>
+            <label data-i18n="lblDate" class="block text-sm font-bold text-slate-700 mb-1.5">Preferred Date *</label>
+            <input type="date" id="service-date" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5 items-center">
+          <div>
+            <label data-i18n="lblTime" class="block text-sm font-bold text-slate-700 mb-1.5">Preferred Start Time *</label>
+            <input type="time" id="service-time" value="09:00" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+          </div>
+
+          <div class="bg-teal-50 border border-teal-200 rounded-xl p-4">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" id="first-service-promo" checked class="mt-1 w-5 h-5 text-teal-600 rounded focus:ring-teal-500">
+              <span class="text-sm">
+                <strong data-i18n="chkPromoTitle" class="text-teal-900 block">This is my FIRST service! (Apply 50% OFF)</strong>
+                <span data-i18n="chkPromoSub" class="text-xs text-teal-700">Valid exclusively for new customers on their first booking.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label data-i18n="lblNotes" class="block text-sm font-bold text-slate-700 mb-1.5">Additional Notes (optional)</label>
+          <textarea id="client-notes" rows="3" placeholder="e.g. Number of bedrooms/bathrooms, pets at home, or priority areas..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-base sm:text-lg py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2.5">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span data-i18n="btnSubmit">Send Request & Book Now</span>
+        </button>
+
+        <p class="text-center text-xs text-slate-500">
+          <span data-i18n="footerSendNote">Your booking details will be sent directly to our business email:</span>
+          <strong id="display-owner-email" class="text-slate-700"></strong>
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 py-8 text-center text-sm border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 space-y-2">
+      <p class="font-bold text-white" id="brand-name-footer">Sparkle Pro - Professional Cleaning Services</p>
+      <p data-i18n="footerTagline">Trusted company • First service half price (50% OFF) • Minimum 2 hours per booking</p>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: Booking Confirmation -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mx-auto">
+        <i class="fa-solid fa-envelope-circle-check"></i>
+      </div>
+      <div class="text-center">
+        <h3 data-i18n="modalConfirmTitle" class="text-xl font-extrabold text-slate-900">Booking Request Ready!</h3>
+        <p class="text-sm text-slate-600 mt-1">
+          <span data-i18n="modalConfirmDesc">Your email app has been opened to send your booking directly to</span>
+          <strong id="modal-target-email" class="text-teal-700"></strong>.
+        </p>
+      </div>
+
+      <div id="booking-summary-box" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 space-y-1.5 font-mono whitespace-pre-wrap"></div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a id="mailto-fallback-link" href="#" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-4 rounded-xl text-center text-sm transition">
+          <i class="fa-solid fa-envelope mr-1.5"></i> <span data-i18n="btnOpenMailAgain">Open Email App Again</span>
+        </a>
+        <button onclick="copyBookingText()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 px-4 rounded-xl text-sm transition">
+          <i class="fa-solid fa-copy mr-1.5"></i> <span data-i18n="btnCopyDetails">Copy Details</span>
+        </button>
+      </div>
+      <button onclick="closeConfirmModal()" data-i18n="btnClose" class="w-full text-xs text-slate-400 hover:text-slate-600 pt-1">Close window</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: QR Code for Flyers -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 data-i18n="qrModalTitle" class="text-lg font-extrabold text-slate-900">QR Code for Your Flyers</h3>
+        <button onclick="closeQrModal()" class="text-slate-400 hover:text-slate-700 text-xl"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p data-i18n="qrModalDesc" class="text-xs sm:text-sm text-slate-600">
+        Print this QR code on the flyers you leave at houses. When customers scan it with their phone, they will open this app to watch your videos and book their first service at <strong>50% OFF</strong>.
+      </p>
+
+      <div class="bg-slate-50 border-2 border-dashed border-teal-300 rounded-2xl p-5 flex flex-col items-center">
+        <img id="qr-image" src="" alt="Business QR Code" class="w-48 h-48 rounded-lg shadow-sm bg-white p-2">
+        <span data-i18n="qrCaption" class="mt-3 text-xs font-extrabold text-teal-700 uppercase tracking-wide">Scan & get 50% OFF your 1st clean</span>
+      </div>
+
+      <div class="text-left">
+        <label data-i18n="qrUrlLabel" class="block text-xs font-bold text-slate-700 mb-1">Your web app link (editable once hosted on GitHub Pages):</label>
+        <div class="flex gap-2">
+          <input type="text" id="qr-url-input" oninput="updateQrCode()" class="flex-1 text-xs px-3 py-2 rounded-lg border border-slate-300">
+          <button onclick="downloadQr()" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+            <i class="fa-solid fa-download mr-1"></i> <span data-i18n="btnDownloadQr">Download QR</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Business Owner Admin Settings -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-6 my-8">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div>
+          <h3 data-i18n="adminTitle" class="text-xl font-extrabold text-slate-900">Business Settings</h3>
+          <p data-i18n="adminSubtitle" class="text-xs text-slate-500">Set your receiving email and upload videos of your cleaning work</p>
+        </div>
+        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-700 text-xl"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Email & Brand Configuration -->
+      <div class="space-y-4">
+        <h4 data-i18n="adminSec1" class="font-bold text-sm text-teal-700 uppercase tracking-wider">1. Destination Email for Customer Bookings</h4>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label data-i18n="adminBrandLbl" class="block text-xs font-bold text-slate-700 mb-1">Business Name</label>
+            <input type="text" id="admin-brand-input" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+          </div>
+          <div>
+            <label data-i18n="adminEmailLbl" class="block text-xs font-bold text-slate-700 mb-1">Your Receiving Email *</label>
+            <input type="email" id="admin-email-input" placeholder="bookings@yourcompany.co.uk" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+          </div>
+        </div>
+        <button onclick="saveBusinessSettings()" data-i18n="btnSaveSettings" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+          Save Email & Business Name
+        </button>
+      </div>
+
+      <hr class="border-slate-100">
+
+      <!-- Upload Work Videos -->
+      <div class="space-y-4">
+        <h4 data-i18n="adminSec2" class="font-bold text-sm text-teal-700 uppercase tracking-wider">2. Upload Video of Cleaned Homes</h4>
+        <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <div>
+            <label data-i18n="adminVidTitleLbl" class="block text-xs font-bold text-slate-700 mb-1">Job Title</label>
+            <input type="text" id="new-video-title" placeholder="e.g. Kitchen & Living Room Deep Clean" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+          </div>
+          <div>
+            <label data-i18n="adminVidDescLbl" class="block text-xs font-bold text-slate-700 mb-1">Short Description</label>
+            <input type="text" id="new-video-desc" placeholder="e.g. Spotless result after a 3-hour booking" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+          </div>
+          <div>
+            <label data-i18n="adminVidFileLbl" class="block text-xs font-bold text-slate-700 mb-1">Select video file (MP4 / WebM):</label>
+            <input type="file" id="new-video-file" accept="video/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-700">
+          </div>
+          <button onclick="addNewWorkVideo()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs py-3 rounded-xl transition">
+            <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> <span data-i18n="btnPublishVideo">Publish Video to Gallery</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Default Configuration (Edit ownerEmail here before uploading to GitHub if desired)
+    const DEFAULT_CONFIG = {
+      brandName: "Sparkle Pro",
+      ownerEmail: "bookings@cleaningservice.co.uk"
+    };
+
+    // Translations Dictionary: English (UK) [Default] & Español (Latinoamérica)
+    const I18N = {
+      en: {
+        brandSubtitle: "Professional Cleaning",
+        navAbout: "About Us",
+        navServices: "Cleaning Types",
+        navWork: "Our Work",
+        navBook: "Book a Service",
+        btnQr: "Flyer QR",
+        btnAdmin: "Admin",
+        heroBadge: "Special Welcome Offer!",
+        heroTitle: "We are a trusted cleaning company that cares for your home like our own.",
+        heroPromoTitle: "Get your FIRST service at HALF PRICE (50% OFF)!",
+        heroPromoDesc: "We want you to experience the quality, punctuality, and care of our cleaners first-hand. Enjoy <strong>50% off</strong> your very first booking (valid exclusively for your first clean).",
+        heroCtaBook: "Book My First Clean (50% OFF)",
+        heroCtaWork: "Take a Look at Our Work",
+        trustCardTitle: "Trust & Quality Guarantee",
+        trustCardSub: "Vetted, trained & reliable cleaners",
+        trustPoint1: "<strong>50% discount</strong> on your first visit so you can see how our team works.",
+        trustPoint2: "<strong>2-hour minimum booking</strong> to guarantee thorough, spotless results every time.",
+        trustPoint3: "<strong>Tailored cleaning</strong> for houses, flats, and commercial offices.",
+        aboutTag: "About Us",
+        aboutTitle: "Reliability, honesty, and spotless results in every home",
+        aboutP1: "We are a dedicated residential and commercial cleaning company. We know that inviting cleaners into your home requires complete trust, which is why our staff are carefully vetted, punctual, and passionate about leaving every room gleaming.",
+        aboutP2: "To let you test the quality of our workers risk-free, we offer <strong>your first service at half price</strong>. Our goal is to become your trusted long-term cleaning team.",
+        stat1: "Trusted Staff",
+        stat2: "1st Clean Off",
+        stat3: "Minimum Booking",
+        pillar1Title: "Trusted Cleaners",
+        pillar1Desc: "Respectful, background-checked professionals who treat your home with care.",
+        pillar2Title: "Spotless Finishes",
+        pillar2Desc: "Attention to detail across kitchens, bathrooms, bedrooms, and living areas.",
+        pillar3Title: "Always Punctual",
+        pillar3Desc: "We arrive on schedule and make every minute count.",
+        pillar4Title: "Risk-Free Trial",
+        pillar4Desc: "Enjoy 50% off your first booking to see our standards for yourself.",
+        servicesTag: "Our Services",
+        servicesTitle: "Types of Cleaning We Offer",
+        servicesSubtitle: "Select the cleaning service you need. All bookings require a <strong>minimum of 2 hours</strong> and qualify for <strong>50% off your first visit</strong>.",
+        srv1Title: "Standard / Regular Clean",
+        srv1Desc: "Routine home upkeep: dusting, vacuuming, mopping, sanitising bathrooms, kitchen surfaces, and bedrooms.",
+        srv2Title: "Deep Cleaning",
+        srv2Desc: "Intensive top-to-bottom clean: skirting boards, cupboards, tiles, stubborn kitchen grease, and hard-to-reach corners.",
+        srv3Title: "End of Tenancy / Move Clean",
+        srv3Desc: "Ideal when moving in or out of a house or flat. We leave the entire property spotless and ready for inspection.",
+        srv4Title: "Offices & Commercial",
+        srv4Desc: "Clean, hygienic workspaces for your team and clients with flexible scheduling options.",
+        btnSelectService: "Choose This Service",
+        workTag: "Real Results",
+        workTitle: "Want to take a look at our work?",
+        workSubtitle: "Watch videos of homes and properties we have already cleaned.",
+        btnUploadVideo: "+ Upload Work Video",
+        videoBadgeDefault: "Completed Clean",
+        videoFooterTag: "Quality Guaranteed",
+        videoDeleteBtn: "Delete",
+        bookBadge: "First Service 50% OFF",
+        bookTitle: "Request & Book Your Clean",
+        bookSubtitle: "Fill in your details, select the type of cleaning, and choose how many hours you need (minimum 2 hours). Your booking request is sent straight to our email.",
+        formPromoTitle: "First Service Half-Price Offer (50% OFF)",
+        formPromoDesc: "If this is your first clean with us, keep the box below ticked to receive <strong>50% off</strong> so you can experience our cleaners' quality.",
+        lblName: "Full Name *",
+        phName: "e.g. Sarah Jenkins",
+        lblPhone: "Phone / WhatsApp *",
+        phPhone: "e.g. +44 7700 900077",
+        lblEmail: "Your Email Address *",
+        phEmail: "you@example.co.uk",
+        lblAddress: "Property Address & Postcode *",
+        phAddress: "Street, Flat/House No., Postcode",
+        lblServiceType: "Type of Cleaning *",
+        optSrvStandard: "Standard / Regular Clean",
+        optSrvDeep: "Deep Cleaning",
+        optSrvMove: "End of Tenancy / Move Clean",
+        optSrvOffice: "Offices & Commercial",
+        lblHours: "Hours Needed *",
+        lblMin2h: "(Min. 2h)",
+        optH2: "2 hours (Minimum required)",
+        optH3: "3 hours",
+        optH4: "4 hours",
+        optH5: "5 hours",
+        optH6: "6 hours",
+        optH7: "7 hours",
+        optH8: "8 hours (Full day)",
+        hintMin2h: "Minimum booking duration is 2 hours.",
+        lblDate: "Preferred Date *",
+        lblTime: "Preferred Start Time *",
+        chkPromoTitle: "This is my FIRST service! (Apply 50% OFF)",
+        chkPromoSub: "Valid exclusively for new customers on their first booking.",
+        lblNotes: "Additional Notes (optional)",
+        phNotes: "e.g. Number of bedrooms/bathrooms, pets at home, or priority areas...",
+        btnSubmit: "Send Request & Book Now",
+        footerSendNote: "Your booking details will be sent directly to our business email:",
+        footerTagline: "Trusted company • First service half price (50% OFF) • Minimum 2 hours per booking",
+        modalConfirmTitle: "Booking Request Ready!",
+        modalConfirmDesc: "Your email app has been opened to send your booking directly to",
+        btnOpenMailAgain: "Open Email App Again",
+        btnCopyDetails: "Copy Details",
+        btnClose: "Close window",
+        qrModalTitle: "QR Code for Your Flyers",
+        qrModalDesc: "Print this QR code on the flyers you leave at houses. When customers scan it with their phone, they will open this app to watch your videos and book their first service at <strong>50% OFF</strong>.",
+        qrCaption: "Scan & get 50% OFF your 1st clean",
+        qrUrlLabel: "Your web app link (editable once hosted on GitHub Pages):",
+        btnDownloadQr: "Download QR",
+        adminTitle: "Business Settings",
+        adminSubtitle: "Set your receiving email and upload videos of your cleaning work",
+        adminSec1: "1. Destination Email for Customer Bookings",
+        adminBrandLbl: "Business Name",
+        adminEmailLbl: "Your Receiving Email *",
+        btnSaveSettings: "Save Email & Business Name",
+        adminSec2: "2. Upload Video of Cleaned Homes",
+        adminVidTitleLbl: "Job Title",
+        adminVidDescLbl: "Short Description",
+        adminVidFileLbl: "Select video file (MP4 / WebM):",
+        btnPublishVideo: "Publish Video to Gallery",
+        alertMin2h: "The minimum booking duration allowed is 2 hours.",
+        alertCopied: "Booking details copied to clipboard!",
+        alertSavedEmail: "Settings saved! Bookings will now be sent to: ",
+        alertInvalidEmail: "Please enter a valid email address.",
+        alertMissingVideo: "Please enter a job title and choose a video file."
+      },
+      es: {
+        brandSubtitle: "Limpieza Profesional",
+        navAbout: "Quiénes Somos",
+        navServices: "Tipos de Limpieza",
+        navWork: "Nuestros Trabajos",
+        navBook: "Agendar Servicio",
+        btnQr: "QR Afiches",
+        btnAdmin: "Admin",
+        heroBadge: "¡Oferta Especial de Bienvenida!",
+        heroTitle: "Somos una empresa confiable y cuidamos tu hogar como el nuestro.",
+        heroPromoTitle: "¡Tu PRIMER servicio a MITAD DE PRECIO (50% OFF)!",
+        heroPromoDesc: "Queremos que compruebes por ti mismo la calidad, puntualidad y dedicación de nuestros trabajadores. Disfruta un <strong>50% de descuento</strong> en tu primera limpieza (válido únicamente para el primer servicio).",
+        heroCtaBook: "Agendar mi Primer Servicio (50% OFF)",
+        heroCtaWork: "Echar un Vistazo a Nuestros Trabajos",
+        trustCardTitle: "Garantía de Confianza",
+        trustCardSub: "Personal verificado y capacitado",
+        trustPoint1: "<strong>50% de descuento</strong> garantizado en tu primera visita para que veas cómo trabajamos.",
+        trustPoint2: "<strong>Servicio mínimo de 2 horas</strong> para asegurar resultados impecables en cada rincón.",
+        trustPoint3: "<strong>Limpieza a tu medida</strong> para casas, apartamentos y oficinas.",
+        aboutTag: "Quiénes Somos",
+        aboutTitle: "Compromiso, honestidad y excelencia en cada limpieza",
+        aboutP1: "Somos una empresa dedicada al servicio profesional de limpieza residencial y comercial. Sabemos que abrir las puertas de tu hogar requiere confianza, por eso nuestro personal está verificado, es puntual y apasionado por dejar cada espacio reluciente.",
+        aboutP2: "Para que pruebes la calidad de nuestros trabajadores sin riesgos, ofrecemos <strong>tu primer servicio a mitad de precio</strong>. Nuestro objetivo es convertirnos en tu equipo de confianza a largo plazo.",
+        stat1: "Confiables",
+        stat2: "1er Servicio",
+        stat3: "Mínimo por cita",
+        pillar1Title: "Personal de Confianza",
+        pillar1Desc: "Trabajadores puntuales, respetuosos y cuidadosos con tus pertenencias.",
+        pillar2Title: "Acabados Impecables",
+        pillar2Desc: "Cuidamos cada detalle en cocinas, baños, habitaciones y áreas comunes.",
+        pillar3Title: "Puntualidad Total",
+        pillar3Desc: "Llegamos a la hora acordada y aprovechamos cada minuto al máximo.",
+        pillar4Title: "Prueba Sin Riesgo",
+        pillar4Desc: "Aprovecha el 50% de descuento en tu primera visita y evalúa nuestra calidad.",
+        servicesTag: "Nuestros Servicios",
+        servicesTitle: "Tipos de Limpieza que Hacemos",
+        servicesSubtitle: "Elige el tipo de limpieza que necesitas. Todos los servicios tienen un <strong>mínimo de 2 horas</strong> y aplican para el <strong>50% de descuento en tu primera cita</strong>.",
+        srv1Title: "Limpieza Estándar / Regular",
+        srv1Desc: "Mantenimiento general del hogar: barrido, trapeado, desempolvado, limpieza de baños, cocina y habitaciones.",
+        srv2Title: "Limpieza Profunda",
+        srv2Desc: "Desinfección detallada a fondo: zócalos, gabinetes, azulejos, grasa acumulada y rincones difíciles.",
+        srv3Title: "Limpieza de Mudanza",
+        srv3Desc: "Ideal al entrar o salir de una casa o apartamento. Dejamos el espacio completamente listo y desinfectado.",
+        srv4Title: "Oficinas y Locales",
+        srv4Desc: "Espacios de trabajo limpios y agradables para tu equipo y clientes con horarios flexibles.",
+        btnSelectService: "Elegir este servicio",
+        workTag: "Resultados Reales",
+        workTitle: "¿Quieres echar un vistazo a nuestros trabajos?",
+        workSubtitle: "Mira videos de casas y espacios que ya hemos dejado impecables.",
+        btnUploadVideo: "+ Subir Video de Trabajo",
+        videoBadgeDefault: "Trabajo Realizado",
+        videoFooterTag: "Calidad Garantizada",
+        videoDeleteBtn: "Eliminar",
+        bookBadge: "Primer Servicio al 50% OFF",
+        bookTitle: "Solicita y Agenda tu Limpieza",
+        bookSubtitle: "Completa tus datos, elige el tipo de limpieza y selecciona las horas que necesitas (mínimo 2 horas). Tu solicitud se enviará directamente a nuestro correo.",
+        formPromoTitle: "Promoción Primer Servicio (50% OFF)",
+        formPromoDesc: "Si es tu primera vez con nosotros, deja marcada la casilla de abajo para aplicar tu <strong>mitad de precio</strong> y comprobar la calidad de nuestros trabajadores.",
+        lblName: "Nombre Completo *",
+        phName: "Ej. María González",
+        lblPhone: "Teléfono / WhatsApp *",
+        phPhone: "Ej. +1 555 234 5678",
+        lblEmail: "Tu Correo Electrónico *",
+        phEmail: "tucorreo@ejemplo.com",
+        lblAddress: "Dirección del Servicio *",
+        phAddress: "Calle, número, ciudad / sector",
+        lblServiceType: "Tipo de Limpieza *",
+        optSrvStandard: "Limpieza Estándar / Regular",
+        optSrvDeep: "Limpieza Profunda",
+        optSrvMove: "Limpieza de Mudanza",
+        optSrvOffice: "Oficinas y Locales",
+        lblHours: "Horas Necesarias *",
+        lblMin2h: "(Mínimo 2h)",
+        optH2: "2 horas (Mínimo requerido)",
+        optH3: "3 horas",
+        optH4: "4 horas",
+        optH5: "5 horas",
+        optH6: "6 horas",
+        optH7: "7 horas",
+        optH8: "8 horas (Jornada completa)",
+        hintMin2h: "El servicio mínimo es de 2 horas.",
+        lblDate: "Fecha Preferida *",
+        lblTime: "Hora de Inicio Preferida *",
+        chkPromoTitle: "¡Es mi PRIMER servicio! (Aplicar 50% OFF)",
+        chkPromoSub: "Válido únicamente para nuevos clientes en su primera cita.",
+        lblNotes: "Detalles adicionales (opcional)",
+        phNotes: "Ej. Número de habitaciones/baños, mascotas en casa o áreas prioritarias...",
+        btnSubmit: "Enviar Solicitud y Agendar Ahora",
+        footerSendNote: "Los datos se enviarán directamente al correo del negocio:",
+        footerTagline: "Empresa confiable • Primer servicio a mitad de precio (50% OFF) • Mínimo 2 horas por cita",
+        modalConfirmTitle: "¡Solicitud Preparada!",
+        modalConfirmDesc: "Se ha abierto tu aplicación de correo para enviar la reserva directamente a",
+        btnOpenMailAgain: "Abrir Correo de Nuevo",
+        btnCopyDetails: "Copiar Datos",
+        btnClose: "Cerrar ventana",
+        qrModalTitle: "Código QR para tus Afiches",
+        qrModalDesc: "Imprime este código QR en los volantes o afiches que repartas en las casas. Cuando los clientes lo escaneen con su celular, abrirán esta aplicación para ver tus videos y agendar su primer servicio al <strong>50% de descuento</strong>.",
+        qrCaption: "Escanea y obtén 50% OFF en tu 1er servicio",
+        qrUrlLabel: "Enlace web de tu aplicación (editable al subirlo a GitHub Pages):",
+        btnDownloadQr: "Descargar QR",
+        adminTitle: "Configuración del Negocio",
+        adminSubtitle: "Define tu correo receptor y sube videos de tus trabajos",
+        adminSec1: "1. Correo donde recibirás las solicitudes",
+        adminBrandLbl: "Nombre de tu Empresa",
+        adminEmailLbl: "Tu Correo Electrónico Receptor *",
+        btnSaveSettings: "Guardar Correo y Nombre",
+        adminSec2: "2. Subir Video de Casas Limpiadas",
+        adminVidTitleLbl: "Título del trabajo realizado",
+        adminVidDescLbl: "Descripción breve",
+        adminVidFileLbl: "Selecciona un archivo de video (MP4 / WebM):",
+        btnPublishVideo: "Publicar Video en la Galería",
+        alertMin2h: "El servicio mínimo permitido es de 2 horas.",
+        alertCopied: "¡Datos de la solicitud copiados al portapapeles!",
+        alertSavedEmail: "¡Configuración guardada! Las solicitudes ahora apuntan a: ",
+        alertInvalidEmail: "Por favor ingresa un correo electrónico válido.",
+        alertMissingVideo: "Por favor escribe un título y selecciona un video."
+      }
+    };
+
+    const DEFAULT_VIDEOS = [
+      {
+        id: 1,
+        titleEn: "Spotless Kitchen & Dining Area",
+        descEn: "Deep sanitising of worktops, appliances, and gleaming floors.",
+        badgeEn: "Deep Cleaning",
+        titleEs: "Cocina y Comedor Impecables",
+        descEs: "Limpieza profunda de encimeras, electrodomésticos y pisos relucientes.",
+        badgeEs: "Limpieza Profunda",
+        url: "https://assets.mixkit.co/videos/preview/mixkit-woman-cleaning-a-table-with-a-cloth-42874-large.mp4"
+      },
+      {
+        id: 2,
+        titleEn: "Living Room & Windows",
+        descEn: "Full dusting, streak-free glass cleaning, and surface disinfection.",
+        badgeEn: "Standard Clean",
+        titleEs: "Sala y Ventanales Relucientes",
+        descEs: "Desempolvado completo, limpieza de cristales y desinfección de superficies.",
+        badgeEs: "Limpieza Estándar",
+        url: "https://assets.mixkit.co/videos/preview/mixkit-person-cleaning-a-window-with-a-squeegee-42871-large.mp4"
+      },
+      {
+        id: 3,
+        titleEn: "Move-In Ready Property",
+        descEn: "Complete 4-hour clean leaving every corner looking brand new.",
+        badgeEn: "End of Tenancy",
+        titleEs: "Casa Lista para Habitar",
+        descEs: "Servicio completo de 4 horas dejando cada rincón como nuevo.",
+        badgeEs: "Limpieza de Mudanza",
+        url: "https://assets.mixkit.co/videos/preview/mixkit-man-vacuuming-the-living-room-carpet-42877-large.mp4"
+      }
+    ];
+
+    // Default language is strictly English ('en')
+    let currentLang = localStorage.getItem('cleaning_app_lang') || 'en';
+    let appConfig = JSON.parse(localStorage.getItem('cleaning_app_config')) || DEFAULT_CONFIG;
+    let workVideos = DEFAULT_VIDEOS;
+    let lastGeneratedSummary = "";
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('cleaning_app_lang', lang);
+      document.documentElement.lang = lang === 'en' ? 'en-GB' : 'es-419';
+      document.getElementById('language-selector').value = lang;
+
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      // Update placeholders
+      document.getElementById('client-name').placeholder = dict.phName;
+      document.getElementById('client-phone').placeholder = dict.phPhone;
+      document.getElementById('client-email').placeholder = dict.phEmail;
+      document.getElementById('client-address').placeholder = dict.phAddress;
+      document.getElementById('client-notes').placeholder = dict.phNotes;
+
+      // Update footer brand line
+      document.getElementById('brand-name-footer').textContent = `${appConfig.brandName} - ${dict.brandSubtitle}`;
+
+      renderVideos();
+    }
+
+    function changeLanguage(lang) {
+      applyLanguage(lang);
+    }
+
+    function initApp() {
+      document.getElementById('brand-name-header').textContent = appConfig.brandName;
+      document.getElementById('display-owner-email').textContent = appConfig.ownerEmail;
+      document.getElementById('admin-brand-input').value = appConfig.brandName;
+      document.getElementById('admin-email-input').value = appConfig.ownerEmail;
+
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('service-date');
+      dateInput.min = today;
+      dateInput.value = today;
+
+      document.getElementById('qr-url-input').value = window.location.href;
+      updateQrCode();
+
+      applyLanguage(currentLang);
+    }
+
+    function renderVideos() {
+      const dict = I18N[currentLang];
+      const container = document.getElementById('video-gallery');
+      container.innerHTML = workVideos.map((v, idx) => {
+        const title = currentLang === 'en' ? (v.titleEn || v.title) : (v.titleEs || v.title);
+        const desc = currentLang === 'en' ? (v.descEn || v.desc) : (v.descEs || v.desc);
+        const badge = currentLang === 'en' ? (v.badgeEn || dict.videoBadgeDefault) : (v.badgeEs || dict.videoBadgeDefault);
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="relative bg-slate-900 aspect-video">
+              <video src="${v.url}" controls preload="metadata" class="w-full h-full object-cover"></video>
+              <span class="absolute top-3 left-3 bg-teal-600/95 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                ${badge}
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">${title}</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">${desc}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="text-teal-700 font-semibold"><i class="fa-solid fa-check-circle mr-1"></i>${dict.videoFooterTag}</span>
+                ${idx >= 3 ? `<button onclick="deleteVideo(${v.id})" class="text-rose-500 hover:underline">${dict.videoDeleteBtn}</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectServiceAndScroll(serviceKey) {
+      const select = document.getElementById('service-type');
+      select.value = serviceKey;
+      document.getElementById('book-now').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const dict = I18N[currentLang];
+
+      const hours = parseInt(document.getElementById('service-hours').value, 10);
+      if (hours < 2) {
+        alert(dict.alertMin2h);
+        return;
+      }
+
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const email = document.getElementById('client-email').value.trim();
+      const address = document.getElementById('client-address').value.trim();
+      const serviceSelect = document.getElementById('service-type');
+      const serviceLabel = serviceSelect.options[serviceSelect.selectedIndex].text;
+      const date = document.getElementById('service-date').value;
+      const time = document.getElementById('service-time').value;
+      const isFirstService = document.getElementById('first-service-promo').checked;
+      const notes = document.getElementById('client-notes').value.trim() || (currentLang === 'en' ? "None" : "Sin notas adicionales");
+
+      if (currentLang === 'en') {
+        const promoText = isFirstService
+          ? "YES - Apply 50% OFF (First Service Half-Price Offer)"
+          : "No (Returning customer / standard rate)";
+
+        lastGeneratedSummary =
+`NEW CLEANING BOOKING REQUEST - ${appConfig.brandName.toUpperCase()}
+--------------------------------------------------
+Customer Name: ${name}
+Phone / WhatsApp: ${phone}
+Customer Email: ${email}
+Address / Postcode: ${address}
+
+BOOKING DETAILS:
+- Cleaning Type: ${serviceLabel}
+- Duration Requested: ${hours} hours (2h minimum met)
+- Preferred Date: ${date}
+- Preferred Start Time: ${time}
+- First Service 50% OFF Promo: ${promoText}
+
+Additional Notes:
+${notes}
+--------------------------------------------------`;
+      } else {
+        const promoText = isFirstService
+          ? "SÍ - Aplicar 50% DE DESCUENTO (Primer Servicio)"
+          : "No (Cliente recurrente / tarifa normal)";
+
+        lastGeneratedSummary =
+`NUEVA SOLICITUD DE LIMPIEZA - ${appConfig.brandName.toUpperCase()}
+--------------------------------------------------
+Cliente: ${name}
+Teléfono / WhatsApp: ${phone}
+Correo del cliente: ${email}
+Dirección: ${address}
+
+DETALLES DEL SERVICIO AGENDADO:
+- Tipo de limpieza: ${serviceLabel}
+- Duración solicitada: ${hours} horas (Mínimo 2h cumplido)
+- Fecha: ${date}
+- Hora de inicio: ${time}
+- Promoción Primer Servicio (50% OFF): ${promoText}
+
+Notas adicionales:
+${notes}
+--------------------------------------------------`;
+      }
+
+      const subjectText = currentLang === 'en'
+        ? `New Cleaning Booking (${hours}h) - ${name}`
+        : `Nueva Reserva de Limpieza (${hours}h) - ${name}`;
+
+      const mailtoHref = `mailto:${appConfig.ownerEmail}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(lastGeneratedSummary)}`;
+
+      document.getElementById('modal-target-email').textContent = appConfig.ownerEmail;
+      document.getElementById('booking-summary-box').textContent = lastGeneratedSummary;
+      document.getElementById('mailto-fallback-link').href = mailtoHref;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+
+      window.location.href = mailtoHref;
+    }
+
+    function copyBookingText() {
+      navigator.clipboard.writeText(lastGeneratedSummary);
+      alert(I18N[currentLang].alertCopied);
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    // QR Code Functions
+    function openQrModal() {
+      document.getElementById('qr-modal').classList.remove('hidden');
+    }
+    function closeQrModal() {
+      document.getElementById('qr-modal').classList.add('hidden');
+    }
+    function updateQrCode() {
+      const url = encodeURIComponent(document.getElementById('qr-url-input').value || window.location.href);
+      document.getElementById('qr-image').src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${url}`;
+    }
+    function downloadQr() {
+      const imgUrl = document.getElementById('qr-image').src;
+      window.open(imgUrl, '_blank');
+    }
+
+    // Admin Modal Functions
+    function openAdminModal() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    function saveBusinessSettings() {
+      const dict = I18N[currentLang];
+      const newBrand = document.getElementById('admin-brand-input').value.trim();
+      const newEmail = document.getElementById('admin-email-input').value.trim();
+      if (!newEmail || !newEmail.includes('@')) {
+        alert(dict.alertInvalidEmail);
+        return;
+      }
+      appConfig.brandName = newBrand || "Sparkle Pro";
+      appConfig.ownerEmail = newEmail;
+      localStorage.setItem('cleaning_app_config', JSON.stringify(appConfig));
+      initApp();
+      alert(dict.alertSavedEmail + newEmail);
+    }
+
+    function addNewWorkVideo() {
+      const dict = I18N[currentLang];
+      const title = document.getElementById('new-video-title').value.trim();
+      const desc = document.getElementById('new-video-desc').value.trim();
+      const fileInput = document.getElementById('new-video-file');
+
+      if (!title || !fileInput.files || !fileInput.files[0]) {
+        alert(dict.alertMissingVideo);
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const videoUrl = URL.createObjectURL(file);
+
+      workVideos.unshift({
+        id: Date.now(),
+        title,
+        desc: desc || (currentLang === 'en' ? "Completed clean by our team." : "Trabajo de limpieza realizado por nuestro equipo."),
+        badgeEn: "Recent Work",
+        badgeEs: "Trabajo Reciente",
+        url: videoUrl
+      });
+
+      renderVideos();
+      document.getElementById('new-video-title').value = "";
+      document.getElementById('new-video-desc').value = "";
+      fileInput.value = "";
+      closeAdminModal();
+      document.getElementById('our-work').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function deleteVideo(id) {
+      workVideos = workVideos.filter(v => v.id !== id);
+      renderVideos();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
