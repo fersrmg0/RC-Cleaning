@@ -8,6 +8,10 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <style>
     html { scroll-behavior: smooth; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .tab-btn { color: #64748b; border-top: 3px solid transparent; }
+    .tab-btn.active { color: #0d9488; border-top-color: #0d9488; }
     .glass-nav {
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
@@ -47,21 +51,13 @@
           </select>
         </div>
 
-        <button onclick="openQrModal()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-2 rounded-lg transition flex items-center gap-1.5" title="QR Code for Flyers">
-          <i class="fa-solid fa-qrcode text-teal-600"></i>
-          <span data-i18n="btnQr" class="hidden sm:inline">Flyer QR</span>
-        </button>
-
-        <button onclick="openAdminModal()" class="text-xs bg-slate-800 hover:bg-slate-900 text-white font-semibold px-2.5 py-2 rounded-lg transition flex items-center gap-1.5" title="Settings">
-          <i class="fa-solid fa-gear"></i>
-          <span data-i18n="btnAdmin" class="hidden md:inline">Admin</span>
-        </button>
+        
       </div>
     </div>
   </header>
 
   <!-- Hero Banner: Trusted Company + 50% OFF First Service -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-teal-700 via-teal-600 to-emerald-600 text-white">
+  <section id="home" class="tab-panel relative overflow-hidden bg-gradient-to-br from-teal-700 via-teal-600 to-emerald-600 text-white">
     <div class="max-w-6xl mx-auto px-4 py-12 md:py-20 grid md:grid-cols-12 gap-8 items-center">
       <div class="md:col-span-7 space-y-5">
         <div class="inline-flex items-center gap-2 bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-full shadow-md uppercase tracking-wide">
@@ -127,7 +123,7 @@
   </section>
 
   <!-- Section 1: About Us -->
-  <section id="about-us" class="py-14 md:py-20 max-w-6xl mx-auto px-4">
+  <section id="about-us" class="tab-panel py-14 md:py-20 max-w-6xl mx-auto px-4">
     <div class="grid md:grid-cols-2 gap-10 items-center">
       <div class="space-y-4">
         <span data-i18n="aboutTag" class="text-teal-600 font-bold text-sm uppercase tracking-wider">About Us</span>
@@ -182,7 +178,7 @@
   </section>
 
   <!-- Section 2: Types of Cleaning -->
-  <section id="services" class="py-14 bg-white border-y border-slate-200">
+  <section id="services" class="tab-panel py-14 bg-white border-y border-slate-200">
     <div class="max-w-6xl mx-auto px-4">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span data-i18n="servicesTag" class="text-teal-600 font-bold text-sm uppercase tracking-wider">Our Services</span>
@@ -261,7 +257,7 @@
   </section>
 
   <!-- Section 3: Video Showcase of Completed Work -->
-  <section id="our-work" class="py-14 md:py-20 max-w-6xl mx-auto px-4">
+  <section id="our-work" class="tab-panel py-14 md:py-20 max-w-6xl mx-auto px-4">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
       <div>
         <span data-i18n="workTag" class="text-teal-600 font-bold text-sm uppercase tracking-wider">Real Results</span>
@@ -272,10 +268,6 @@
           Watch videos of homes and properties we have already cleaned.
         </p>
       </div>
-      <button onclick="openAdminModal()" class="self-start sm:self-auto bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2">
-        <i class="fa-solid fa-video"></i>
-        <span data-i18n="btnUploadVideo">+ Upload Work Video</span>
-      </button>
     </div>
 
     <div id="video-gallery" class="grid md:grid-cols-3 gap-6">
@@ -284,7 +276,7 @@
   </section>
 
   <!-- Section 4: Request & Book a Service -->
-  <section id="book-now" class="py-14 md:py-20 bg-slate-900 text-white">
+  <section id="book-now" class="tab-panel py-14 md:py-20 bg-slate-900 text-white">
     <div class="max-w-4xl mx-auto px-4">
       <div class="text-center mb-10">
         <span data-i18n="bookBadge" class="inline-block bg-amber-400 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider mb-3">
@@ -390,138 +382,46 @@
           <span data-i18n="btnSubmit">Send Request & Book Now</span>
         </button>
 
-        <p class="text-center text-xs text-slate-500">
-          <span data-i18n="footerSendNote">Your booking details will be sent directly to our business email:</span>
-          <strong id="display-owner-email" class="text-slate-700"></strong>
-        </p>
+        
       </form>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-slate-950 text-slate-400 py-8 text-center text-sm border-t border-slate-800">
+  <footer style="padding-bottom:7rem" class="bg-slate-950 text-slate-400 py-8 text-center text-sm border-t border-slate-800">
     <div class="max-w-6xl mx-auto px-4 space-y-2">
       <p class="font-bold text-white" id="brand-name-footer">Sparkle Pro - Professional Cleaning Services</p>
+      <p><a class="wa-link text-green-400 font-bold" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp: 07469 431120</a></p>
       <p data-i18n="footerTagline">Trusted company • First service half price (50% OFF) • Minimum 2 hours per booking</p>
     </div>
   </footer>
 
-  <!-- MODAL 1: Booking Confirmation -->
+  <!-- Success modal -->
   <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5">
-      <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mx-auto">
-        <i class="fa-solid fa-envelope-circle-check"></i>
-      </div>
-      <div class="text-center">
-        <h3 data-i18n="modalConfirmTitle" class="text-xl font-extrabold text-slate-900">Booking Request Ready!</h3>
-        <p class="text-sm text-slate-600 mt-1">
-          <span data-i18n="modalConfirmDesc">Your email app has been opened to send your booking directly to</span>
-          <strong id="modal-target-email" class="text-teal-700"></strong>.
-        </p>
-      </div>
-
-      <div id="booking-summary-box" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 space-y-1.5 font-mono whitespace-pre-wrap"></div>
-
-      <div class="flex flex-col sm:flex-row gap-3">
-        <a id="mailto-fallback-link" href="#" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-4 rounded-xl text-center text-sm transition">
-          <i class="fa-solid fa-envelope mr-1.5"></i> <span data-i18n="btnOpenMailAgain">Open Email App Again</span>
-        </a>
-        <button onclick="copyBookingText()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 px-4 rounded-xl text-sm transition">
-          <i class="fa-solid fa-copy mr-1.5"></i> <span data-i18n="btnCopyDetails">Copy Details</span>
-        </button>
-      </div>
-      <button onclick="closeConfirmModal()" data-i18n="btnClose" class="w-full text-xs text-slate-400 hover:text-slate-600 pt-1">Close window</button>
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl space-y-4 text-center">
+      <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mx-auto"><i class="fa-solid fa-circle-check"></i></div>
+      <h3 data-i18n="successTitle" class="text-xl font-extrabold text-slate-900">Request sent!</h3>
+      <p data-i18n="successDesc" class="text-sm text-slate-600">Thank you! We have received your request and will contact you very soon.</p>
+      <button onclick="closeConfirmModal()" data-i18n="btnClose" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 rounded-xl text-sm">Close</button>
     </div>
   </div>
 
-  <!-- MODAL 2: QR Code for Flyers -->
-  <div id="qr-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center space-y-5">
-      <div class="flex items-center justify-between">
-        <h3 data-i18n="qrModalTitle" class="text-lg font-extrabold text-slate-900">QR Code for Your Flyers</h3>
-        <button onclick="closeQrModal()" class="text-slate-400 hover:text-slate-700 text-xl"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <p data-i18n="qrModalDesc" class="text-xs sm:text-sm text-slate-600">
-        Print this QR code on the flyers you leave at houses. When customers scan it with their phone, they will open this app to watch your videos and book their first service at <strong>50% OFF</strong>.
-      </p>
+  <a class="wa-link fixed right-3 z-40 bg-green-500 hover:bg-green-600 text-white font-bold text-sm px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2" style="bottom:calc(4.8rem + env(safe-area-inset-bottom))" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp text-xl"></i><span>07469 431120</span></a>
 
-      <div class="bg-slate-50 border-2 border-dashed border-teal-300 rounded-2xl p-5 flex flex-col items-center">
-        <img id="qr-image" src="" alt="Business QR Code" class="w-48 h-48 rounded-lg shadow-sm bg-white p-2">
-        <span data-i18n="qrCaption" class="mt-3 text-xs font-extrabold text-teal-700 uppercase tracking-wide">Scan & get 50% OFF your 1st clean</span>
-      </div>
-
-      <div class="text-left">
-        <label data-i18n="qrUrlLabel" class="block text-xs font-bold text-slate-700 mb-1">Your web app link (editable once hosted on GitHub Pages):</label>
-        <div class="flex gap-2">
-          <input type="text" id="qr-url-input" oninput="updateQrCode()" class="flex-1 text-xs px-3 py-2 rounded-lg border border-slate-300">
-          <button onclick="downloadQr()" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
-            <i class="fa-solid fa-download mr-1"></i> <span data-i18n="btnDownloadQr">Download QR</span>
-          </button>
-        </div>
-      </div>
+  <nav id="tab-bar" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-2px_10px_rgba(0,0,0,0.06)]" style="padding-bottom:env(safe-area-inset-bottom)">
+    <div class="max-w-xl mx-auto grid grid-cols-5">
+      <button data-tab="home" onclick="showTab('home')" class="tab-btn flex flex-col items-center gap-0.5 py-2"><i class="fa-solid fa-house text-lg"></i><span data-i18n="tabHome" class="text-[11px] font-semibold">Home</span></button>
+      <button data-tab="about-us" onclick="showTab('about-us')" class="tab-btn flex flex-col items-center gap-0.5 py-2"><i class="fa-solid fa-users text-lg"></i><span data-i18n="tabAbout" class="text-[11px] font-semibold">About</span></button>
+      <button data-tab="services" onclick="showTab('services')" class="tab-btn flex flex-col items-center gap-0.5 py-2"><i class="fa-solid fa-broom text-lg"></i><span data-i18n="tabServices" class="text-[11px] font-semibold">Services</span></button>
+      <button data-tab="our-work" onclick="showTab('our-work')" class="tab-btn flex flex-col items-center gap-0.5 py-2"><i class="fa-solid fa-photo-film text-lg"></i><span data-i18n="tabWork" class="text-[11px] font-semibold">Our Work</span></button>
+      <button data-tab="book-now" onclick="showTab('book-now')" class="tab-btn flex flex-col items-center gap-0.5 py-2"><i class="fa-solid fa-calendar-check text-lg"></i><span data-i18n="tabBook" class="text-[11px] font-semibold">Book</span></button>
     </div>
-  </div>
-
-  <!-- MODAL 3: Business Owner Admin Settings -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-6 my-8">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-        <div>
-          <h3 data-i18n="adminTitle" class="text-xl font-extrabold text-slate-900">Business Settings</h3>
-          <p data-i18n="adminSubtitle" class="text-xs text-slate-500">Set your receiving email and upload videos of your cleaning work</p>
-        </div>
-        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-700 text-xl"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-
-      <!-- Email & Brand Configuration -->
-      <div class="space-y-4">
-        <h4 data-i18n="adminSec1" class="font-bold text-sm text-teal-700 uppercase tracking-wider">1. Destination Email for Customer Bookings</h4>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label data-i18n="adminBrandLbl" class="block text-xs font-bold text-slate-700 mb-1">Business Name</label>
-            <input type="text" id="admin-brand-input" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-          </div>
-          <div>
-            <label data-i18n="adminEmailLbl" class="block text-xs font-bold text-slate-700 mb-1">Your Receiving Email *</label>
-            <input type="email" id="admin-email-input" placeholder="bookings@yourcompany.co.uk" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-          </div>
-        </div>
-        <button onclick="saveBusinessSettings()" data-i18n="btnSaveSettings" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
-          Save Email & Business Name
-        </button>
-      </div>
-
-      <hr class="border-slate-100">
-
-      <!-- Upload Work Videos -->
-      <div class="space-y-4">
-        <h4 data-i18n="adminSec2" class="font-bold text-sm text-teal-700 uppercase tracking-wider">2. Upload Video of Cleaned Homes</h4>
-        <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-          <div>
-            <label data-i18n="adminVidTitleLbl" class="block text-xs font-bold text-slate-700 mb-1">Job Title</label>
-            <input type="text" id="new-video-title" placeholder="e.g. Kitchen & Living Room Deep Clean" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-          </div>
-          <div>
-            <label data-i18n="adminVidDescLbl" class="block text-xs font-bold text-slate-700 mb-1">Short Description</label>
-            <input type="text" id="new-video-desc" placeholder="e.g. Spotless result after a 3-hour booking" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-          </div>
-          <div>
-            <label data-i18n="adminVidFileLbl" class="block text-xs font-bold text-slate-700 mb-1">Select video file (MP4 / WebM):</label>
-            <input type="file" id="new-video-file" accept="video/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-700">
-          </div>
-          <button onclick="addNewWorkVideo()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs py-3 rounded-xl transition">
-            <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> <span data-i18n="btnPublishVideo">Publish Video to Gallery</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
+  </nav>
 
   <script>
-    // Default Configuration (Edit ownerEmail here before uploading to GitHub if desired)
+    // Default Configuration
     const DEFAULT_CONFIG = {
-      brandName: "Sparkle Pro",
-      ownerEmail: "bookings@cleaningservice.co.uk"
+      brandName: "Sparkle Pro"
     };
 
     // Translations Dictionary: English (UK) [Default] & Español (Latinoamérica)
@@ -529,6 +429,10 @@
       en: {
         brandSubtitle: "Professional Cleaning",
         navAbout: "About Us",
+        tabHome: "Home", tabAbout: "About", tabServices: "Services", tabWork: "Our Work", tabBook: "Book",
+        successTitle: "Request sent!", successDesc: "Thank you! We have received your request and will contact you very soon.",
+        sending: "Sending...", sendError: "Sorry, we could not send your request. Please try again or message us on WhatsApp: 07469 431120",
+        waMessage: "Hello! I would like to ask about your cleaning services.",
         navServices: "Cleaning Types",
         navWork: "Our Work",
         navBook: "Book a Service",
@@ -646,6 +550,10 @@
       es: {
         brandSubtitle: "Limpieza Profesional",
         navAbout: "Quiénes Somos",
+        tabHome: "Inicio", tabAbout: "Nosotros", tabServices: "Servicios", tabWork: "Trabajos", tabBook: "Reservar",
+        successTitle: "¡Solicitud enviada!", successDesc: "¡Gracias! Recibimos tu solicitud y te contactaremos muy pronto.",
+        sending: "Enviando...", sendError: "Lo sentimos, no pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp: 07469 431120",
+        waMessage: "¡Hola! Quisiera información sobre sus servicios de limpieza.",
         navServices: "Tipos de Limpieza",
         navWork: "Nuestros Trabajos",
         navBook: "Agendar Servicio",
@@ -797,7 +705,7 @@
 
     // Default language is strictly English ('en')
     let currentLang = localStorage.getItem('cleaning_app_lang') || 'en';
-    let appConfig = JSON.parse(localStorage.getItem('cleaning_app_config')) || DEFAULT_CONFIG;
+    let appConfig = DEFAULT_CONFIG;
     let workVideos = DEFAULT_VIDEOS;
     let lastGeneratedSummary = "";
 
@@ -825,28 +733,15 @@
       // Update footer brand line
       document.getElementById('brand-name-footer').textContent = `${appConfig.brandName} - ${dict.brandSubtitle}`;
 
+      document.querySelectorAll('.wa-link').forEach(a => {
+        a.href = 'https://wa.me/447469431120?text=' + encodeURIComponent(dict.waMessage);
+      });
+
       renderVideos();
     }
 
     function changeLanguage(lang) {
       applyLanguage(lang);
-    }
-
-    function initApp() {
-      document.getElementById('brand-name-header').textContent = appConfig.brandName;
-      document.getElementById('display-owner-email').textContent = appConfig.ownerEmail;
-      document.getElementById('admin-brand-input').value = appConfig.brandName;
-      document.getElementById('admin-email-input').value = appConfig.ownerEmail;
-
-      const today = new Date().toISOString().split('T')[0];
-      const dateInput = document.getElementById('service-date');
-      dateInput.min = today;
-      dateInput.value = today;
-
-      document.getElementById('qr-url-input').value = window.location.href;
-      updateQrCode();
-
-      applyLanguage(currentLang);
     }
 
     function renderVideos() {
@@ -883,10 +778,20 @@
     function selectServiceAndScroll(serviceKey) {
       const select = document.getElementById('service-type');
       select.value = serviceKey;
-      document.getElementById('book-now').scrollIntoView({ behavior: 'smooth' });
+      showTab('book-now');
     }
 
-    function handleBookingSubmit(e) {
+    const TABS = ['home', 'about-us', 'services', 'our-work', 'book-now'];
+
+    function showTab(name) {
+      if (!TABS.includes(name)) name = 'home';
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === name));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      history.replaceState(null, '', '#' + name);
+      window.scrollTo(0, 0);
+    }
+
+    async function handleBookingSubmit(e) {
       e.preventDefault();
       const dict = I18N[currentLang];
 
@@ -896,161 +801,81 @@
         return;
       }
 
-      const name = document.getElementById('client-name').value.trim();
-      const phone = document.getElementById('client-phone').value.trim();
-      const email = document.getElementById('client-email').value.trim();
-      const address = document.getElementById('client-address').value.trim();
+      const val = id => document.getElementById(id).value.trim();
       const serviceSelect = document.getElementById('service-type');
       const serviceLabel = serviceSelect.options[serviceSelect.selectedIndex].text;
-      const date = document.getElementById('service-date').value;
-      const time = document.getElementById('service-time').value;
-      const isFirstService = document.getElementById('first-service-promo').checked;
-      const notes = document.getElementById('client-notes').value.trim() || (currentLang === 'en' ? "None" : "Sin notas adicionales");
-
-      if (currentLang === 'en') {
-        const promoText = isFirstService
-          ? "YES - Apply 50% OFF (First Service Half-Price Offer)"
-          : "No (Returning customer / standard rate)";
-
-        lastGeneratedSummary =
-`NEW CLEANING BOOKING REQUEST - ${appConfig.brandName.toUpperCase()}
---------------------------------------------------
-Customer Name: ${name}
-Phone / WhatsApp: ${phone}
-Customer Email: ${email}
-Address / Postcode: ${address}
-
-BOOKING DETAILS:
-- Cleaning Type: ${serviceLabel}
-- Duration Requested: ${hours} hours (2h minimum met)
-- Preferred Date: ${date}
-- Preferred Start Time: ${time}
-- First Service 50% OFF Promo: ${promoText}
-
-Additional Notes:
-${notes}
---------------------------------------------------`;
-      } else {
-        const promoText = isFirstService
-          ? "SÍ - Aplicar 50% DE DESCUENTO (Primer Servicio)"
-          : "No (Cliente recurrente / tarifa normal)";
-
-        lastGeneratedSummary =
+      const isFirst = document.getElementById('first-service-promo').checked;
+      const name = val('client-name');
+      const summary =
 `NUEVA SOLICITUD DE LIMPIEZA - ${appConfig.brandName.toUpperCase()}
---------------------------------------------------
+Idioma del cliente: ${currentLang === 'en' ? 'English' : 'Español'}
+----------------------------------------
 Cliente: ${name}
-Teléfono / WhatsApp: ${phone}
-Correo del cliente: ${email}
-Dirección: ${address}
+Teléfono / WhatsApp: ${val('client-phone')}
+Correo del cliente: ${val('client-email')}
+Dirección: ${val('client-address')}
 
-DETALLES DEL SERVICIO AGENDADO:
 - Tipo de limpieza: ${serviceLabel}
-- Duración solicitada: ${hours} horas (Mínimo 2h cumplido)
-- Fecha: ${date}
-- Hora de inicio: ${time}
-- Promoción Primer Servicio (50% OFF): ${promoText}
+- Horas: ${hours}
+- Fecha: ${val('service-date')}
+- Hora de inicio: ${val('service-time')}
+- Promo 50% primer servicio: ${isFirst ? 'SÍ' : 'No'}
 
-Notas adicionales:
-${notes}
---------------------------------------------------`;
+Notas: ${val('client-notes') || 'Ninguna'}`;
+
+      const btn = e.target.querySelector('button[type="submit"]');
+      const span = btn.querySelector('span');
+      const oldText = span.innerHTML;
+      btn.disabled = true;
+      span.textContent = dict.sending;
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: 'b603c156-1ed5-46d7-b3b9-cc99232a053c',
+            subject: `Nueva reserva de limpieza (${hours}h) - ${name}`,
+            from_name: appConfig.brandName,
+            name: name,
+            email: val('client-email'),
+            phone: val('client-phone'),
+            message: summary
+          })
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error('send failed');
+        e.target.reset();
+        document.getElementById('service-date').value = new Date().toISOString().split('T')[0];
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      } catch (err) {
+        alert(dict.sendError);
+      } finally {
+        btn.disabled = false;
+        span.innerHTML = oldText;
       }
-
-      const subjectText = currentLang === 'en'
-        ? `New Cleaning Booking (${hours}h) - ${name}`
-        : `Nueva Reserva de Limpieza (${hours}h) - ${name}`;
-
-      const mailtoHref = `mailto:${appConfig.ownerEmail}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(lastGeneratedSummary)}`;
-
-      document.getElementById('modal-target-email').textContent = appConfig.ownerEmail;
-      document.getElementById('booking-summary-box').textContent = lastGeneratedSummary;
-      document.getElementById('mailto-fallback-link').href = mailtoHref;
-      document.getElementById('confirm-modal').classList.remove('hidden');
-
-      window.location.href = mailtoHref;
-    }
-
-    function copyBookingText() {
-      navigator.clipboard.writeText(lastGeneratedSummary);
-      alert(I18N[currentLang].alertCopied);
     }
 
     function closeConfirmModal() {
       document.getElementById('confirm-modal').classList.add('hidden');
     }
 
-    // QR Code Functions
-    function openQrModal() {
-      document.getElementById('qr-modal').classList.remove('hidden');
-    }
-    function closeQrModal() {
-      document.getElementById('qr-modal').classList.add('hidden');
-    }
-    function updateQrCode() {
-      const url = encodeURIComponent(document.getElementById('qr-url-input').value || window.location.href);
-      document.getElementById('qr-image').src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${url}`;
-    }
-    function downloadQr() {
-      const imgUrl = document.getElementById('qr-image').src;
-      window.open(imgUrl, '_blank');
-    }
+    function initApp() {
+      document.getElementById('brand-name-header').textContent = appConfig.brandName;
+      const dateInput = document.getElementById('service-date');
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.min = today;
+      dateInput.value = today;
 
-    // Admin Modal Functions
-    function openAdminModal() {
-      document.getElementById('admin-modal').classList.remove('hidden');
-    }
-    function closeAdminModal() {
-      document.getElementById('admin-modal').classList.add('hidden');
-    }
-
-    function saveBusinessSettings() {
-      const dict = I18N[currentLang];
-      const newBrand = document.getElementById('admin-brand-input').value.trim();
-      const newEmail = document.getElementById('admin-email-input').value.trim();
-      if (!newEmail || !newEmail.includes('@')) {
-        alert(dict.alertInvalidEmail);
-        return;
-      }
-      appConfig.brandName = newBrand || "Sparkle Pro";
-      appConfig.ownerEmail = newEmail;
-      localStorage.setItem('cleaning_app_config', JSON.stringify(appConfig));
-      initApp();
-      alert(dict.alertSavedEmail + newEmail);
-    }
-
-    function addNewWorkVideo() {
-      const dict = I18N[currentLang];
-      const title = document.getElementById('new-video-title').value.trim();
-      const desc = document.getElementById('new-video-desc').value.trim();
-      const fileInput = document.getElementById('new-video-file');
-
-      if (!title || !fileInput.files || !fileInput.files[0]) {
-        alert(dict.alertMissingVideo);
-        return;
-      }
-
-      const file = fileInput.files[0];
-      const videoUrl = URL.createObjectURL(file);
-
-      workVideos.unshift({
-        id: Date.now(),
-        title,
-        desc: desc || (currentLang === 'en' ? "Completed clean by our team." : "Trabajo de limpieza realizado por nuestro equipo."),
-        badgeEn: "Recent Work",
-        badgeEs: "Trabajo Reciente",
-        url: videoUrl
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        const id = a.getAttribute('href').slice(1);
+        if (id === '' || TABS.includes(id)) {
+          a.addEventListener('click', ev => { ev.preventDefault(); showTab(id || 'home'); });
+        }
       });
 
-      renderVideos();
-      document.getElementById('new-video-title').value = "";
-      document.getElementById('new-video-desc').value = "";
-      fileInput.value = "";
-      closeAdminModal();
-      document.getElementById('our-work').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function deleteVideo(id) {
-      workVideos = workVideos.filter(v => v.id !== id);
-      renderVideos();
+      applyLanguage(currentLang);
+      showTab(location.hash.slice(1));
     }
 
     initApp();
